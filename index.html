@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>شابتر 2 - الثيرموديناميكس (القانون الثاني والثالث)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --surface-3: #0f172a;
+      --border: #283548;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 45%, #060913 100%);
+      color: var(--text);
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 28px 20px 70px;
+    }
+
+    /* Top Chapter Header */
+    .chapter-header {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(129, 140, 248, 0.12));
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 22px;
+      padding: 26px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .badge.secondary {
+      background: rgba(129, 140, 248, 0.15);
+      color: #a5b4fc;
+      border-color: rgba(129, 140, 248, 0.3);
+    }
+
+    .badge.essay {
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--success);
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.55rem, 3vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* Page / Part Switcher */
+    .page-switcher {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .page-tab {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 20px;
+      color: var(--text);
+      cursor: pointer;
+      text-align: right;
+      font-family: 'Cairo', sans-serif;
+      transition: all 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .page-tab:hover {
+      border-color: rgba(56, 189, 248, 0.55);
+      transform: translateY(-2px);
+    }
+
+    .page-tab.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(129, 140, 248, 0.16));
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35), var(--shadow);
+    }
+
+    .page-num {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .page-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .page-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Page Sections */
+    .page-view {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 22px;
+      margin-bottom: 22px;
+    }
+
+    .section-banner h2 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .section-banner p {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .global-controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Question Cards */
+    .question-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .q-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .q-number {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #061021;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+    }
+
+    .q-type-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 8px;
+      background: rgba(52, 211, 153, 0.12);
+      color: var(--success);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+    }
+
+    .q-prompt-en {
+      direction: ltr;
+      text-align: left;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--surface-3);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-right: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 15px 18px;
+      margin-bottom: 14px;
+      font-size: 1.02rem;
+      color: #e2e8f0;
+      white-space: pre-line;
+    }
+
+    .q-prompt-ar {
+      background: rgba(30, 41, 59, 0.65);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-size: 0.96rem;
+      color: #cbd5e1;
+      border: 1px dashed rgba(148, 163, 184, 0.25);
+    }
+
+    .demands-label {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--warning);
+      margin-bottom: 10px;
+    }
+
+    /* Individual Demand / Sub-question Boxes */
+    .demand-item {
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s ease;
+    }
+
+    .demand-item.revealed {
+      border-color: rgba(52, 211, 153, 0.45);
+    }
+
+    .demand-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .demand-text {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+      flex: 1 1 320px;
+    }
+
+    .demand-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-left: 8px;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-reveal {
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      color: #fff;
+    }
+
+    .btn-reveal:hover {
+      filter: brightness(1.12);
+      transform: translateY(-1px);
+    }
+
+    .btn-reveal.is-open {
+      background: rgba(248, 113, 113, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(248, 113, 113, 0.35);
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Solution Drawer */
+    .solution-box {
+      display: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.25);
+      animation: fadeIn 0.2s ease;
+    }
+
+    .solution-box.open {
+      display: block;
+    }
+
+    .result-highlight {
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: #6ee7b7;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1.02rem;
+      margin-bottom: 12px;
+      direction: ltr;
+      text-align: left;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .why-explanation-card {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-right: 4px solid var(--accent-2);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 10px;
+    }
+
+    .why-title {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #bae6fd;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .steps-text {
+      color: #cbd5e1;
+      font-size: 0.94rem;
+      line-height: 1.85;
+    }
+
+    .steps-text .formula-ltr {
+      direction: ltr;
+      text-align: left;
+      display: block;
+      background: #080d18;
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin: 6px 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      color: #93c5fd;
+      border: 1px solid rgba(148, 163, 184, 0.15);
+    }
+
+    .page-footer-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .note-box {
+      background: rgba(251, 191, 36, 0.09);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      color: #fde68a;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.9rem;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 700px) {
+      .page-switcher {
+        grid-template-columns: 1fr;
+      }
+      .question-card {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Chapter Header -->
+    <header class="chapter-header">
+      <div class="badge-row">
+        <span class="badge">Chapter 2 — Thermodynamics</span>
+        <span class="badge secondary">صفحتان منفصلتان (القانون الثاني ← القانون الثالث)</span>
+        <span class="badge essay">أسئلة مقالية + إظهار كل مطلب + شرح تفصيلي لسبب النتيجة</span>
+      </div>
+      <h1>شابتر 2: الثيرموديناميكس (Thermodynamics)</h1>
+      <p class="subtitle">
+        تم تقسيم أسئلة الملفين المقالية في <strong>صفحتين منفصلتين</strong> داخل شابتر 2: الصفحة الأولى للقانون الثاني للثيرموديناميك، والصفحة التالية للقانون الثالث للثيرموديناميك — وعند إظهار ناتج أي مطلب يظهر معه <strong>القانون والتعويض وشرح مفصل ليه الإجابة طلعت كده</strong>.
+      </p>
+    </header>
+
+    <!-- Page Switcher -->
+    <nav class="page-switcher" aria-label="التنقل بين صفحات الشابتر">
+      <button type="button" class="page-tab active" id="tab-page1" onclick="switchPage('page1')">
+        <span class="page-num">الصفحة الأولى (1 / 2)</span>
+        <span class="page-title">القانون الثاني للثيرموديناميك (Second Law)</span>
+        <span class="page-desc">Tutorial (4) — 5 أسئلة مقالية (آلة كارنو، الإنتروبي ΔS، التلقائية والكون)</span>
+      </button>
+
+      <button type="button" class="page-tab" id="tab-page2" onclick="switchPage('page2')">
+        <span class="page-num">الصفحة الثانية (2 / 2)</span>
+        <span class="page-title">القانون الثالث للثيرموديناميك (Third Law)</span>
+        <span class="page-desc">Tutorial (5) — 4 أسئلة مقالية (w, q, ΔU, ΔS, ΔG، طاقة جبس، ضغط البخار)</span>
+      </button>
+    </nav>
+
+    <!-- ========================================================== -->
+    <!-- PAGE 1: SECOND LAW OF THERMODYNAMICS                        -->
+    <!-- ========================================================== -->
+    <section id="page1" class="page-view active">
+      <div class="section-banner">
+        <div>
+          <h2>الصفحة 1: القانون الثاني للثيرموديناميك (Second Law of Thermodynamics)</h2>
+          <p>المصدر: Thermodynamics Tutorial (4) — اختر المطلوب الذي تريد رؤية ناتجه والقوانين وشرح السبب بشكل مستقل.</p>
+        </div>
+        <div class="global-controls">
+          <button type="button" class="btn btn-secondary" onclick="togglePageSolutions('page1', true)">إظهار كل نتائج وشرح الصفحة 1</button>
+          <button type="button" class="btn btn-secondary" onclick="togglePageSolutions('page1', false)">إخفاء كل نتائج وشرح الصفحة 1</button>
+        </div>
+      </div>
+
+      <!-- Q1 -->
+      <article class="question-card" id="t4-q1">
+        <div class="q-header">
+          <div class="q-title-wrap">
+            <span class="q-number">السؤال 1</span>
+            <span class="q-type-tag">سؤال مقالي — Carnot Engine</span>
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="toggleCardSolutions('t4-q1')">إظهار/إخفاء كل مطالب السؤال</button>
+        </div>
+
+        <div class="q-prompt-en">1. A Carnot engine has an efficiency of 0.60 and the temperature of its cold reservoir is 300K.
+Calculate:
+(a) What is the temperature of the hot reservoir?
+(b) If the engine does 300 J of work per cycle, how much heat is removed from the high-temperature reservoir per cycle?
+(c) How much heat is exhausted to the low-temperature reservoir per cycle?</div>
+
+        <div class="q-prompt-ar">
+          <strong>الترجمة والتوضيح:</strong> آلة كارنو كفاءتها <span dir="ltr">η = 0.60</span> ودرجة حرارة المستودع البارد <span dir="ltr">T_c = 300 K</span>. احسب المطالب التالية مقاليًا:
+        </div>
+
+        <div class="demands-label">المطالب المطلوبة (اختر الناتج الذي تريد إظهاره لوحده):</div>
+
+        <!-- Demand 1a -->
+        <div class="demand-item" id="d-t4-q1-a">
+          <div class="demand-top">
+            <div class="demand-text"><span class="demand-code">(a)</span> درجة حرارة المستودع الساخن (Temperature of the hot reservoir, T_h)</div>
+            <button type="button" class="btn btn-reveal" onclick="toggleDemand('t4-q1-a')">إظهار ناتج وشرح (a)</button>
+          </div>
+          <div class="solution-box" id="sol-t4-q1-a">
+            <div class="result-highlight">T_h = 750 K</div>
+            <div class="steps-text">
+              <span class="formula-ltr">η = 1 - (T_c / T_h)  ⇒  0.60 = 1 - (300 / T_h)</span>
+              <span class="formula-ltr">300 / T_h = 1 - 0.60 = 0.40  ⇒  T_h = 300 / 0.40 = 750 K</span>
+              <div class="why-explanation-card">
+                <div class="why-title">ليه الناتج طلع 750 K؟ (الشرح والقانون)</div>
+                كفاءة آلة كارنو المثالية تعتمد على نسبة درجتي الحرارة المطلقة بالكلفن <span dir="ltr">(T_c / T_h)</span>. لأن الكفاءة <span dir="ltr">0.60</span>، فهذا يعني أن <span dir="ltr">60%</span> من الفرق الحراري يُستفاد منه والباقي <span dir="ltr">0.40</span> يمثل نسبة الحرارة المفقودة إلى المستودع البارد (<span dir="ltr">T_c / T_h = 0.40</span>). وبقسمة <span dir="ltr">300 K</span> على <span dir="ltr">0.40</span> نجد أن المستودع الساخن يجب أن يكون أعلى بكثير (<span dir="ltr">750 K</span>) لتحقيق هذه الكفاءة العالية.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Demand 1b -->
+        <div class="demand-item" id="d-t4-q1-b">
+          <div class="demand-top">
+            <div class="demand-text"><span class="demand-code">(b)</span> كمية الحرارة المسحوبة من المستودع الساخن لكل دورة (Heat removed from hot reservoir, Q_h)</div>
+            <button type="button" class="btn btn-reveal" onclick="toggleDemand('t4-q1-b')">إظهار ناتج وشرح (b)</button>
+          </div>
+          <div class="solution-box" id="sol-t4-q1-b">
+            <div class="result-highlight">Q_h = 500 J (per cycle)</div>
+            <div class="steps-text">
+              <span class="formula-ltr">η = W / Q_h  ⇒  Q_h = W / η = 300 J / 0.60 = 500 J</span>
+              <div class="why-explanation-card">
+                <div class="why-title">ليه الناتج طلع 500 J؟ (الشرح والقانون)</div>
+                تعريف الكفاءة الحرارية <span dir="ltr">η</span> هو نسبة الشغل الناتج <span dir="ltr">W</span> إلى الحرارة المسحوبة من المصدر الساخن <span dir="ltr">Q_h</span>. بما أن الآلة تحوّل <span dir="ltr">60%</span> فقط من الحرارة المسحوبة إلى شغل مقدارُه <span dir="ltr">300 J</span>، فلا بد أن تكون الحرارة المسحوبة أكبر (<span dir="ltr">500 J</span>) بحيث يكون <span dir="ltr">0.60 × 500 = 300 J</span>.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Demand 1c -->
+        <div class="demand-item" id="d-t4-q1-c">
+          <div class="demand-top">
+            <div class="demand-text"><span class="demand-code">(c)</span> كمية الحرارة المطرودة إلى المستودع البارد لكل دورة (Heat exhausted to cold reservoir, Q_c)</div>
+            <button type="button" class="btn btn-reveal" onclick="toggleDemand('t4-q1-c')">إظهار ناتج وشرح (c)</button>
+          </div>
+          <div class="solution-box" id="sol-t4-q1-c">
+            <div class="result-highlight">|Q_c| = 200 J  (or Q_c = -200 J lost by system)</div>
+            <div class="steps-text">
+              <span class="formula-ltr">W = Q_h - |Q_c|  ⇒  |Q_c| = Q_h - W = 500 J - 300 J = 200 J</span>
+              <div class="why-explanation-card">
+                <div class="why-title">ليه الناتج طلع 200 J؟ (الشرح والقانون)</div>
+                بحسب القانون الأول للثيرموديناميك في دورة كاملة، الطاقة لا تُفنى؛ فالآلة أخذت <span dir="ltr">500 J</span> من المستودع الساخن، وأخرجت شغلًا مفيدًا <span dir="ltr">300 J</span>، والباقي (<span dir="ltr">500 - 300 = 200 J</span>) يمثل <span dir="ltr">40%</span> من الحرارة وطُرد إلى المستودع البارد وفق القانون الثاني الذي يمنع تحويل كل الحرارة إلى شغل في دورة واحدة.
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Q2 -->
+      <article class="question-card" id="t4-q2">
+        <div class="q-header">
+          <div class="q-title-wrap">
+            <span class="q-number">السؤال 2</span>
+            <span class="q-type-tag">سؤال مقالي — Constant Pressure Entropy</span>
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="toggleCardSolutions('t4-q2')">إظهار/إخفاء كل مطالب السؤال</button>
+        </div>
+
+        <div class="q-prompt-en">2. Calculate the value of ΔS in heating 3.5 moles of a monatomic ideal gas from 50°C to 77°C at constant pressure. (Cp = 5/2 R, Cv = 3/2 R, and R = 8.314 J/mol·K)</div>
+
+        <div class="q-prompt-ar">
+          <strong>المعطيات:</strong> عدد المولات <span dir="ltr">n = 3.5 mol</span>، الغاز مثالي أحادي الذرة عند ضغط ثابت، يتسخن من <span dir="ltr">T₁ = 50°C = 323.15 K</span> إلى <span dir="ltr">T₂ = 77°C = 350.15 K</span>، و <span dir="ltr">C_p = (5/2)R</span>، و <span dir="ltr">R = 8.314 J/(mol·K)</span>.
+        </div>
+
+        <div class="demands-label">المطلوب:</div>
+
+        <div class="demand-item" id="d-t4-q2-a">
+          <div class="demand-top">
+            <div class="demand-text"><span class="demand-code">ΔS</span> حساب التغير في الإنتروبي (Entropy change at constant pressure)</div>
+            <button type="button" class="btn btn-reveal" onclick="toggleDemand('t4-q2-a')">إظهار ناتج وشرح ΔS</button>
+          </div>
+          <div class="solution-box" id="sol-t4-q2-a">
+            <div class="result-highlight">ΔS = +5.84 J/K  (≈ +5.838 J/K)</div>
+            <div class="steps-text">
+              <span class="formula-ltr">T₁ = 50 + 273.15 = 323.15 K ,  T₂ = 77 + 273.15 = 350.15 K</span>
+              <span class="formula-ltr">C_p = (5/2) × 8.314 = 20.785 J/(mol·K)</span>
+              <span class="formula-ltr">ΔS = n · C_p · ln(T₂ / T₁) = 3.5 × 20.785 × ln(350.15 / 323.15) = +5.838 J/K</span>
+              <div class="why-explanation-card">
+                <div class="why-title">ليه الناتج طلع +5.84 J/K؟ (الشرح والقانون)</div>
+                لأن التسخين يتم عند <strong>ضغط ثابت</strong>، نستخدم السعة الحرارية المولارية عند ضغط ثابت <span dir="ltr">C_p = (5/2)R</span> وليس <span dir="ltr">C_v</span>، ونحوّل درجات الحرارة إلى الكلفن لأن التفاضل <span dir="ltr">dS = dq_rev / T</span> يتطلب درجة حرارة مطلقة. الإشارة الموجبة (<span dir="ltr">+</span>) طبيعية جدًا لأن رفع درجة الحرارة يزيد الحركة الحرارية والعشوائية (الإنتروبي) للغاز.
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Q3 -->
+      <article class="question-card" id="t4-q3">
+        <div class="q-header">
+          <div class="q-title-wrap">
+            <span class="q-number">السؤال 3</span>
+            <span class="q-type-tag">سؤال مقالي — Constant Volume Entropy</span>
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="toggleCardSolutions('t4-q3')">إظهار/إخفاء كل مطالب السؤال</button>
+        </div>
+
+        <div class="q-prompt-en">3. A quantity of 6.0 moles of a monoatomic ideal gas is reversibly heated at constant volume from 17°C to 35°C. Calculate the entropy change. (Cp = 5/2 R, Cv = 3/2 R, and R = 8.314 J/mol·K)</div>
+
+        <div class="q-prompt-ar">
+          <strong>المعطيات:</strong> <span dir="ltr">n = 6.0 mol</span>، تسخين عكسي عند حجم ثابت من <span dir="ltr">T₁ = 17°C = 290.15 K</span> إلى <span dir="ltr">T₂ = 35°C = 308.15 K</span>، و <span dir="ltr">C_v = (3/2)R</span>.
+        </div>
+
+        <div class="demands-label">المطلوب:</div>
+
+        <div class="demand-item" id="d-t4-q3-a">
+          <div class="demand-top">
+            <div class="demand-text"><span class="demand-code">ΔS</span> حساب التغير في الإنتروبي عند حجم ثابت (Entropy change at constant volume)</div>
+            <button type="button" class="btn btn-reveal" onclick="toggleDemand('t4-q3-a')">إظهار ناتج وشرح ΔS</button>
+          </div>
+          <div class="solution-box" id="sol-t4-q3-a">
+            <div class="result-highlight">ΔS = +4.50 J/K  (≈ +4.504 J/K)</div>
+            <div class="steps-text">
+              <span class="formula-ltr">T₁ = 17 + 273.15 = 290.15 K ,  T₂ = 35 + 273.15 = 308.15 K</span>
+              <span class="formula-ltr">C_v = (3/2) × 8.314 = 12.471 J/(mol·K)</span>
+              <span class="formula-ltr">ΔS = n · C_v · ln(T₂ / T₁) = 6.0 × 12.471 × ln(308.15 / 290.15) = +4.504 J/K</span>
+              <div class="why-explanation-card">
+                <div class="why-title">ليه الناتج طلع +4.50 J/K؟ (الشرح والقانون)</div>
+                بما أن التسخين يتم عند <strong>حجم ثابت</strong> (<span dir="ltr">dV = 0</span>)، فلا يوجد شغل تمدد (<span dir="ltr">w = 0</span>) وتكون الحرارة المضافة مساوية للتغير في الطاقة الداخلية، لذلك نستخدم <span dir="ltr">C_v = (3/2)R</span> لغاز مثالي أحادي الذرة، ومع ارتفاع الحرارة من <span dir="ltr">290.15 K</span> إلى <span dir="ltr">308.15 K</span> تزداد الإنتروبي بمقدار موجب <span dir="ltr">+4.50 J/K</span>.
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Q4 -->
+      <article class="question-card" id="t4-q4">
+        <div class="q-header">
+          <div class="q-title-wrap">
+            <span class="q-number">السؤال 4</span>
+            <span class="q-type-tag">سؤال مقالي — System, Surroundings & Universe</span>
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="toggleCardSolutions('t4-q4')">إظهار/إخفاء كل مطالب السؤال</button>
+        </div>
+
+        <div class="q-prompt-en">4. Consider the reaction N2(g) + O2(g) → 2NO(g) Calculate the values of ΔrS° for the reaction mixture, surroundings, and the universe at 298 K. Why is your result reassuring to Earth's inhabitants? where molar stander entropy of (N2 = 191.6, O2 = 205, NO = 210.6 J/mol·K) and molar stander enthalpy of (N2 = 0, O2 = 0, NO = 90.4 kJ/mol)</div>
+
+        <div class="q-prompt-ar">
+          <strong>التفاعل:</strong> <span dir="ltr">N₂(g) + O₂(g) → 2NO(g)</span> عند <span dir="ltr">T = 298 K</span>. اختر المطلب الذي تريد عرض إجابته لوحده:
+        </div>
+
+        <div class="demands-label">المطالب المطلوبة:</div>
+
+        <!-- 4a -->
+        <div class="demand-item" id="d-t4-q4-a">
+          <div class="demand-top">
+            <div class="demand-text"><span class="demand-code">(a)</span> إنتروبي خليط التفاعل / النظام (Δ_rS° of reaction mixture / system)</div>
+            <button type="button" class="btn btn-reveal" onclick="toggleDemand('t4-q4-a')">إظهار ناتج وشرح النظام (Δ_rS°)</button>
+          </div>
+          <div class="solution-box" id="sol-t4-q4-a">
+            <div class="result-highlight">Δ_rS°(system) = +24.6 J/K</div>
+            <div class="steps-text">
+              <span class="formula-ltr">Δ_rS° = 2·S°(NO) - [S°(N₂) + S°(O₂)] = 2(210.6) - (191.6 + 205.0)</span>
+              <span class="formula-ltr">Δ_rS° = 421.2 - 396.6 = +24.6 J/K</span>
+              <div class="why-explanation-card">
+                <div class="why-title">ليه الناتج طلع +24.6 J/K؟ (الشرح والقانون)</div>
+                بطرح مجموع الإنتروبي القياسية للمتفاعلات (<span dir="ltr">N₂</span> و <span dir="ltr">O₂</span>) من مجموعها للنواتج (<span dir="ltr">2 مول من NO</span>) مع مراعاة المعاملات الوزنية في المعادلة، نجد زيادة طفيفة في إنتروبي النظام (<span dir="ltr">+24.6 J/K</span>) لأن مجموع إنتروبي <span dir="ltr">2NO</span> أكبر قليلًا من مجموع <span dir="ltr">N₂ + O₂</span>.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4b -->
+        <div class="demand-item" id="d-t4-q4-b">
+          <div class="demand-top">
+            <div class="demand-text"><span class="demand-code">(b)</span> إنتروبي الوسط المحيط (ΔS°_surroundings at 298 K)</div>
+            <button type="button" class="btn btn-reveal" onclick="toggleDemand('t4-q4-b')">إظهار ناتج وشرح المحيط (ΔS°_surr)</button>
+          </div>
+          <div class="solution-box" id="sol-t4-q4-b">
+            <div class="result-highlight">ΔS°_surr = -606.71 J/K</div>
+            <div class="steps-text">
+              <span class="formula-ltr">Δ_rH° = 2·Δ_fH°(NO) - 0 = 2 × 90.4 kJ = +180.8 kJ = +180,800 J</span>
+              <span class="formula-ltr">ΔS°_surr = -Δ_rH° / T = -180,800 J / 298 K = -606.71 J/K</span>
+              <div class="why-explanation-card">
+                <div class="why-title">ليه الناتج طلع -606.71 J/K؟ (الشرح والقانون)</div>
+                تكوين <span dir="ltr">NO</span> تفاعل <strong>ماص للحرارة بشدة</strong> (<span dir="ltr">Δ_rH° = +180,800 J</span>)، مما يعني أن النظام يسحب حرارة من الوسط المحيط فتنخفض إنتروبي الوسط المحيط. وضعنا إشارة سالبة في القانون <span dir="ltr">ΔS_surr = -ΔH_sys / T</span> لأن الحرارة التي يفقدها المحيط تساوي <span dir="ltr">-q_sys</span>، وتحويل الكيلوجول إلى جول (<span dir="ltr">×1000</span>) ضروري لتطابق الوحدات مع <span dir="ltr">J/(mol·K)</span>.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4c -->
+        <div class="demand-item" id="d-t4-q4-c">
+          <div class="demand-top">
+            <div class="demand-text"><span class="demand-code">(c)</span> إنتروبي الكون (ΔS°_universe)</div>
+            <button type="button" class="btn btn-reveal" onclick="toggleDemand('t4-q4-c')">إظهار ناتج وشرح الكون (ΔS°_univ)</button>
+          </div>
+          <div class="solution-box" id="sol-t4-q4-c">
+            <div class="result-highlight">ΔS°_univ = -582.11 J/K  (&lt; 0)</div>
+            <div class="steps-text">
+              <span class="formula-ltr">ΔS°_univ = ΔS°_sys + ΔS°_surr = +24.6 + (-606.71) = -582.11 J/K</span>
+              <div class="why-explanation-card">
+                <div class="why-title">ليه الناتج طلع -582.11 J/K؟ (الشرح والقانون)</div>
+                إنتروبي الكون هي مجموع تغير إنتروبي النظام والمحيط. هنا النقص الكبير في إنتروبي المحيط (<span dir="ltr">-606.71 J/K</span>) بسبب امتصاص حرارة كبيرة يتفوق على الزيادة البسيطة في إنتروبي النظام (<span dir="ltr">+24.6 J/K</span>)، فالمجموع الكلي سالب (<span dir="ltr">-582.11 J/K</span>).
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4d -->
+        <div class="demand-item" id="d-t4-q4-d">
+          <div class="demand-top">
+            <div class="demand-text"><span class="demand-code">(d)</span> التفسير المقالي: لماذا تعد هذه النتيجة مطمئنة لسكان الأرض؟</div>
+            <button type="button" class="btn btn-reveal" onclick="toggleDemand('t4-q4-d')">إظهار الشرح المقالي</button>
+          </div>
+          <div class="solution-box" id="sol-t4-q4-d">
+            <div class="result-highlight">Non-spontaneous under standard conditions (ΔS°_univ &lt; 0)</div>
+            <div class="steps-text">
+              <div class="why-explanation-card">
+                <div class="why-title">ليه النتيجة مطمئنة لسكان الأرض؟ (الشرح والقانون)</div>
+                بحسب القانون الثاني للثيرموديناميك، أي عملية تلقائية يجب أن يكون فيها <span dir="ltr">ΔS_universe &gt; 0</span>. وبما أن <span dir="ltr">ΔS°_univ = -582.11 J/K &lt; 0</span>، فإن اتحاد النيتروجين والأكسجين في الهواء لتكوين <span dir="ltr">NO</span> عملية <strong>غير تلقائية</strong> في الظروف القياسية عند <span dir="ltr">298 K</span>. لو كان هذا التفاعل تلقائيًا لتحوّل غلافنا الجوي الغني بالنيتروجين والأكسجين تلقائيًا إلى غازات <span dir="ltr">NO</span> السامة التي تتأكسد بدورها إلى <span dir="ltr">NO₂</span> وتسبب أمطارًا حمضية وتدميرًا للحياة، فكونه غير تلقائي يحمي هواء الأرض وسكانها.
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Q5 -->
+      <article class="question-card" id="t4-q5">
+        <div class="q-header">
+          <div class="q-title-wrap">
+            <span class="q-number">السؤال 5</span>
+            <span class="q-type-tag">سؤال مقالي — Phase Change & Heat Reservoir</span>
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="toggleCardSolutions('t4-q5')">إظهار/إخفاء كل مطالب السؤال</button>
+        </div>
+
+        <div class="q-prompt-en">5. Suppose we place 50 g of ice at 0°C in contact with a heat reservoir at 20°C. Heat spontaneously flows from the reservoir to the ice, which melts and eventually reaches a temperature of 20°C.
+(Latent heat of fusion of ice = 355 J/g and specific heat capacity of water = 4.19 J/g·K)
+Find the change in entropy of
+(a) the ice,
+(b) the water,
+(c) the system,
+(d) the universe.</div>
+
+        <div class="q-prompt-ar">
+          <strong>المعطيات:</strong> كتلة الثلج <span dir="ltr">m = 50 g</span> عند <span dir="ltr">0°C (273.15 K)</span> مع مستودع حراري عند <span dir="ltr">20°C (293.15 K)</span>، حرارة الانصهار الكامنة <span dir="ltr">L_f = 355 J/g</span>، والحرارة النوعية للماء <span dir="ltr">c_p = 4.19 J/(g·K)</span>.
+        </div>
+
+        <div class="demands-label">المطالب المطلوبة:</div>
+
+        <!-- 5a -->
+        <div class="demand-item" id="d-t4-q5-a">
+          <div class="demand-top">
+            <div class="demand-text"><span class="demand-code">(a)</span> التغير في إنتروبي الثلج أثناء الانصهار عند 0°C (ΔS of ice melting)</div>
+            <button type="button" class="btn btn-reveal" onclick="toggleDemand('t4-q5-a')">إظهار ناتج وشرح (a)</button>
+          </div>
+          <div class="solution-box" id="sol-t4-q5-a">
+            <div class="result-highlight">ΔS_ice = +64.98 J/K</div>
+            <div class="steps-text">
+              <span class="formula-ltr">q_melt = m · L_f = 50 g × 355 J/g = 17,750 J</span>
+              <span class="formula-ltr">ΔS_ice = q_melt / T_melt = 17,750 J / 273.15 K = +64.98 J/K</span>
+              <div class="why-explanation-card">
+                <div class="why-title">ليه الناتج طلع +64.98 J/K؟ (الشرح والقانون)</div>
+                أثناء الانصهار تظل درجة الحرارة ثابتة عند <span dir="ltr">0°C (273.15 K)</span> بينما تُمتص حرارة الانصهار الكامنة <span dir="ltr">m·L_f</span> لتكسير الروابط الشبكية للثلج وتحويله إلى سائل أكثر عشوائية، فنقسم الحرارة الممتصة على درجة حرارة الانصهار بالكلفن <span dir="ltr">273.15 K</span>.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5b -->
+        <div class="demand-item" id="d-t4-q5-b">
+          <div class="demand-top">
+            <div class="demand-text"><span class="demand-code">(b)</span> التغير في إنتروبي الماء الناتج عند تسخينه من 0°C إلى 20°C (ΔS of water)</div>
+            <button type="button" class="btn btn-reveal" onclick="toggleDemand('t4-q5-b')">إظهار ناتج وشرح (b)</button>
+          </div>
+          <div class="solution-box" id="sol-t4-q5-b">
+            <div class="result-highlight">ΔS_water = +14.80 J/K</div>
+            <div class="steps-text">
+              <span class="formula-ltr">ΔS_water = m · c_p · ln(T₂ / T₁) = 50 × 4.19 × ln(293.15 / 273.15) = +14.80 J/K</span>
+              <div class="why-explanation-card">
+                <div class="why-title">ليه الناتج طلع +14.80 J/K؟ (الشرح والقانون)</div>
+                بعد أن يصبح الثلج ماءً سائلًا عند <span dir="ltr">0°C</span>، يرتفع temperature الماء من <span dir="ltr">273.15 K</span> إلى <span dir="ltr">293.15 K</span>. لأن درجة الحرارة تتغير تدريجيًا أثناء التسخين، نكامل <span dir="ltr">m·c_p·dT/T</span> فينتج اللوغاريتم الطبيعي <span dir="ltr">ln(T₂/T₁)</span> بقيمة موجبة تدل على زيادة إنتروبي الماء السائل بتسخينه.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5c -->
+        <div class="demand-item" id="d-t4-q5-c">
+          <div class="demand-top">
+            <div class="demand-text"><span class="demand-code">(c)</span> التغير الكلي في إنتروبي النظام (ΔS_system)</div>
+            <button type="button" class="btn btn-reveal" onclick="toggleDemand('t4-q5-c')">إظهار ناتج وشرح (c)</button>
+          </div>
+          <div class="solution-box" id="sol-t4-q5-c">
+            <div class="result-highlight">ΔS_system = +79.79 J/K</div>
+            <div class="steps-text">
+              <span class="formula-ltr">ΔS_system = ΔS_ice + ΔS_water = 64.9826 + 14.8040 = +79.79 J/K</span>
+              <div class="why-explanation-card">
+                <div class="why-title">ليه الناتج طلع +79.79 J/K؟ (الشرح والقانون)</div>
+                لأن الإنتروبي دالة حالة تجميعية (Additive)، فالتغير الكلي في إنتروبي النظام (الذي بدأ ثلجًا عند <span dir="ltr">0°C</span> وانتهى ماءً عند <span dir="ltr">20°C</span>) يساوي مجموع مرحلتي الانصهار والتسخين معًا.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5d -->
+        <div class="demand-item" id="d-t4-q5-d">
+          <div class="demand-top">
+            <div class="demand-text"><span class="demand-code">(d)</span> التغير في إنتروبي الكون (ΔS_universe)</div>
+            <button type="button" class="btn btn-reveal" onclick="toggleDemand('t4-q5-d')">إظهار ناتج وشرح (d)</button>
+          </div>
+          <div class="solution-box" id="sol-t4-q5-d">
+            <div class="result-highlight">ΔS_universe = +4.94 J/K</div>
+            <div class="steps-text">
+              <span class="formula-ltr">q_heat = m · c_p · ΔT = 50 × 4.19 × (293.15 - 273.15) = 4,190 J</span>
+              <span class="formula-ltr">q_total = 17,750 + 4,190 = 21,940 J  ⇒  ΔS_surr = -21,940 / 293.15 = -74.84 J/K</span>
+              <span class="formula-ltr">ΔS_universe = ΔS_system + ΔS_surr = +79.7866 - 74.8422 = +4.94 J/K</span>
+              <div class="why-explanation-card">
+                <div class="why-title">ليه الناتج طلع +4.94 J/K؟ (الشرح والقانون)</div>
+                المستودع الحراري يعمل كخزان كبير ثابت الحرارة عند <span dir="ltr">20°C (293.15 K)</span> وفقد إجمالي حرارة <span dir="ltr">21,940 J</span> لصالح النظام، فكانت <span dir="ltr">ΔS_surr = -74.84 J/K</span>. وبما أن النظام اكتسب <span dir="ltr">+79.79 J/K</span>، يظل المجموع للكون موجبًا (<span dir="ltr">+4.94 J/K &gt; 0</span>) وهو ما يؤكد أن انصهار الثلج وتسخينه في هذا المستودع <strong>عملية تلقائية</strong> وفق القانون الثاني.
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <div class="page-footer-nav">
+        <span class="badge">نهاية الصفحة الأولى — القانون الثاني</span>
+        <button type="button" class="btn btn-reveal" onclick="switchPage('page2')">الانتقال للصفحة التالية: القانون الثالث للثيرموديناميك ←</button>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- PAGE 2: THIRD LAW OF THERMODYNAMICS                         -->
+    <!-- ========================================================== -->
+    <section id="page2" class="page-view">
+      <div class="section-banner">
+        <div>
+          <h2>الصفحة 2: القانون الثالث للثيرموديناميك (Third Law of Thermodynamics)</h2>
+          <p>المصدر: Thermodynamics Tutorial (5) — اختر المطلوب الذي تريد رؤية ناتجه والقوانين وشرح السبب بشكل مستقل.</p>
+        </div>
+        <div class="global-controls">
+          <button type="button" class="btn btn-secondary" onclick="togglePageSolutions('page2', true)">إظهار كل نتائج وشرح الصفحة 2</button>
+          <button type="button" class="btn btn-secondary" onclick="togglePageSolutions('page2', false)">إخفاء كل نتائج وشرح الصفحة 2</button>
+        </div>
+      </div>
+
+      <!-- T5 Q1 -->
+      <article class="question-card" id="t5-q1">
+        <div class="q-header">
+          <div class="q-title-wrap">
+            <span class="q-number">السؤال 1</span>
+            <span class="q-type-tag">سؤال مقالي — w, q, ΔU, ΔS, ΔG (Reversible vs Irreversible)</span>
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="toggleCardSolutions('t5-q1')">إظهار/إخفاء كل مطالب السؤال</button>
+        </div>
+
+        <div class="q-prompt-en">1. A quantity of 0.35 mole of an ideal gas initially at 15.6°C is expanded from 1.2 L to 7.4 L.
+Calculate the values of w, q, ΔU, ΔS, and ΔG if the process is carried out (a) isothermally and reversibly, and (b) isothermally and irreversibly against an external pressure of 1.0 atm.</div>
+
+        <div class="q-prompt-ar">
+          <strong>المعطيات:</strong> <span dir="ltr">n = 0.35 mol</span>، درجة الحرارة ثابتة <span dir="ltr">T = 15.6°C = 288.75 K</span>، التمدد من <span dir="ltr">V₁ = 1.2 L</span> إلى <span dir="ltr">V₂ = 7.4 L</span>، و <span dir="ltr">R = 8.314 J/(mol·K)</span>. (يُفترض للغاز المثالي عند درجة حرارة ثابتة أن <span dir="ltr">ΔU = 0</span> و <span dir="ltr">ΔH = 0</span>).
+        </div>
+
+        <div class="demands-label">المطالب المطلوبة — الجزء (a) تمدد أيزوثرمي عكسي (Isothermal & Reversible):</div>
+
+        <!-- 1(a) w -->
+        <div class="demand-item" id="d-t5-q1-aw">
+          <div class="demand-top">
+            <div class="demand-text"><span class="demand-code">(a) · w</span> الشغل العكسي (Reversible work, w_rev)</div>
+            <button type="button" class="btn btn-reveal" onclick="toggleDemand('t5-q1-aw')">إظهار ناتج وشرح w (عكسي)</button>
+          </div>
+          <div class="solution-box" id="sol-t5-q1-aw">
+            <div class="result-highlight">w_rev = -1528.52 J  (-1.529 kJ)</div>
+            <div class="steps-text">
+              <span class="formula-ltr">T = 15.6 + 273.15 = 288.75 K</span>
+              <span class="formula-ltr">w_rev = -nRT · ln(V₂ / V₁) = -(0.35)(8.314)(288.75) · ln(7.4 / 1.2) = -1528.52 J</span>
+              <div class="why-explanation-card">
+                <div class="why-title">ليه الناتج طلع -1528.52 J؟ (الشرح والقانون)</div>
+                في التمدد العكسي الأيزوثرمي، يتغير الضغط الخارجي تدريجيًا ليبقى مساويًا لضغط الغاز المثالي (<span dir="ltr">P_ext = P_gas = nRT/V</span>)، فنكامل <span dir="ltr">-∫P dV</span> لنصل إلى <span dir="ltr">-nRT ln(V₂/V₁)</span>. الإشارة السالبة تعني أن <strong>الغاز هو الذي يبذل شغلًا</strong> على المحيط أثناء التمدد.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1(a) q -->
+        <div class="demand-item" id="d-t5-q1-aq">
+          <div class="demand-top">
+            <div class="demand-text"><span class="demand-code">(a) · q</span> كمية الحرارة العكسية (Reversible heat, q_rev)</div>
+            <button type="button" class="btn btn-reveal" onclick="toggleDemand('t5-q1-aq')">إظهار ناتج وشرح q (عكسي)</button>
+          </div>
+          <div class="solution-box" id="sol-t5-q1-aq">
+            <div class="result-highlight">q_rev = +1528.52 J  (+1.529 kJ)</div>
+            <div class="steps-text">
+              <span class="formula-ltr">ΔU = q + w = 0  ⇒  q_rev = -w_rev = +1528.52 J</span>
+              <div class="why-explanation-card">
+                <div class="why-title">ليه الناتج طلع +1528.52 J؟ (الشرح والقانون)</div>
+                لأن درجة الحرارة ثابتة والغاز مثالي (<span dir="ltr">ΔU = 0</span>)، فإن الطاقة التي يبذلها الغاز كشغل (<span dir="ltr">-1528.52 J</span>) يجب أن يعوضها فورًا بامتصاص حرارة مساوية لها من المحيط (<span dir="ltr">+1528.52 J</span>) حتى لا تبرد درجة حرارته.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1(a) dU -->
+        <div class="demand-item" id="d-t5-q1-adU">
+          <div class="demand-top">
+            <div class="demand-text"><span class="demand-code">(a) · ΔU</span> التغير في الطاقة الداخلية (Internal energy change, ΔU)</div>
+            <button type="button" class="btn btn-reveal" onclick="toggleDemand('t5-q1-adU')">إظهار ناتج وشرح ΔU (عكسي)</button>
+          </div>
+          <div class="solution-box" id="sol-t5-q1-adU">
+            <div class="result-highlight">ΔU = 0 J</div>
+            <div class="steps-text">
+              <span class="formula-ltr">ΔU = n · C_v · ΔT = 0 J</span>
+              <div class="why-explanation-card">
+                <div class="why-title">ليه الناتج طلع 0 J؟ (الشرح والقانون)</div>
+                الطاقة الداخلية لغاز مثالي تعتمد على درجة الحرارة فقط (<span dir="ltr">ΔT = 0</span> في العملية الأيزوثرمية)، ولذلك لا تتغير الطاقة الداخلية مهما تغير الحجم.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1(a) dS -->
+        <div class="demand-item" id="d-t5-q1-adS">
+          <div class="demand-top">
+            <div class="demand-text"><span class="demand-code">(a) · ΔS</span> التغير في الإنتروبي (Entropy change, ΔS)</div>
+            <button type="button" class="btn btn-reveal" onclick="toggleDemand('t5-q1-adS')">إظهار ناتج وشرح ΔS (عكسي)</button>
+          </div>
+          <div class="solution-box" id="sol-t5-q1-adS">
+            <div class="result-highlight">ΔS = +5.29 J/K  (+5.294 J/K)</div>
+            <div class="steps-text">
+              <span class="formula-ltr">ΔS = q_rev / T = 1528.52 J / 288.75 K = +5.294 J/K  (أو nR ln(V₂/V₁))</span>
+              <div class="why-explanation-card">
+                <div class="why-title">ليه الناتج طلع +5.29 J/K؟ (الشرح والقانون)</div>
+                تمدد الغاز من <span dir="ltr">1.2 L</span> إلى <span dir="ltr">7.4 L</span> يتيح للجزيئات حجمًا أكبر وحرية حركة أوسع (احتمالات مجهرية أكثر)، فتزداد الإنتروبي بقيمة موجبة <span dir="ltr">+5.294 J/K</span>.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1(a) dG -->
+        <div class="demand-item" id="d-t5-q1-adG">
+          <div class="demand-top">
+            <div class="demand-text"><span class="demand-code">(a) · ΔG</span> التغير في طاقة جبس الحرة (Gibbs free energy change, ΔG)</div>
+            <button type="button" class="btn btn-reveal" onclick="toggleDemand('t5-q1-adG')">إظهار ناتج وشرح ΔG (عكسي)</button>
+          </div>
+          <div class="solution-box" id="sol-t5-q1-adG">
+            <div class="result-highlight">ΔG = -1528.52 J  (-1.529 kJ)</div>
+            <div class="steps-text">
+              <span class="formula-ltr">ΔG = ΔH - T·ΔS = 0 - (288.75 K)(+5.2936 J/K) = -1528.52 J</span>
+              <div class="why-explanation-card">
+                <div class="why-title">ليه الناتج طلع -1528.52 J؟ (الشرح والقانون)</div>
+                للغاز المثالي عند ثبوت درجة الحرارة يكون <span dir="ltr">ΔH = ΔU + Δ(PV) = 0 + 0 = 0</span>، فتصبح العلاقة <span dir="ltr">ΔG = -TΔS</span>، وبما أن <span dir="ltr">ΔS</span> موجبة فإن <span dir="ltr">ΔG</span> سالبة وتساوي <span dir="ltr">-1528.52 J</span>.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="demands-label" style="margin-top: 18px;">المطالب المطلوبة — الجزء (b) تمدد أيزوثرمي غير عكسي ضد ضغط خارجي 1.0 atm:</div>
+
+        <!-- 1(b) w -->
+        <div class="demand-item" id="d-t5-q1-bw">
+          <div class="demand-top">
+            <div class="demand-text"><span class="demand-code">(b) · w</span> الشغل غير العكسي (Irreversible work against P_ext = 1.0 atm)</div>
+            <button type="button" class="btn btn-reveal" onclick="toggleDemand('t5-q1-bw')">إظهار ناتج وشرح w (غير عكسي)</button>
+          </div>
+          <div class="solution-box" id="sol-t5-q1-bw">
+            <div class="result-highlight">w_irrev = -628.22 J  (-6.20 L·atm)</div>
+            <div class="steps-text">
+              <span class="formula-ltr">ΔV = 7.4 L - 1.2 L = 6.2 L = 6.2 × 10⁻³ m³ ,  P_ext = 1.0 atm = 101,325 Pa</span>
+              <span class="formula-ltr">w = -P_ext · ΔV = -(101,325 Pa)(6.2 × 10⁻³ m³) = -628.22 J  (أو -6.20 L·atm)</span>
+              <div class="why-explanation-card">
+                <div class="why-title">ليه الناتج طلع -628.22 J (أقل من العكسي)؟ (الشرح والقانون)</div>
+                في التمدد غير العكسي ضد ضغط خارجي ثابت <span dir="ltr">1.0 atm</span>، يواجه الغاز مقاومة أقل من الضغط العكسي المتوازن، ولذلك يكون الشغل المبذول أصغر بالقيمة المطلقة (<span dir="ltr">628.22 J</span> بدلًا من <span dir="ltr">1528.52 J</span>). ونحوّل <span dir="ltr">L·atm</span> إلى جول بضرب <span dir="ltr">6.2 L·atm × 101.325 J/(L·atm) = 628.22 J</span>.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1(b) q -->
+        <div class="demand-item" id="d-t5-q1-bq">
+          <div class="demand-top">
+            <div class="demand-text"><span class="demand-code">(b) · q</span> كمية الحرارة في التمدد غير العكسي (Heat, q_irrev)</div>
+            <button type="button" class="btn btn-reveal" onclick="toggleDemand('t5-q1-bq')">إظهار ناتج وشرح q (غير عكسي)</button>
+          </div>
+          <div class="solution-box" id="sol-t5-q1-bq">
+            <div class="result-highlight">q_irrev = +628.22 J</div>
+            <div class="steps-text">
+              <span class="formula-ltr">ΔU = q + w = 0  ⇒  q = -w = +628.22 J</span>
+              <div class="why-explanation-card">
+                <div class="why-title">ليه الناتج طلع +628.22 J؟ (الشرح والقانون)</div>
+                لأن <span dir="ltr">ΔU = 0</span> عند ثبوت الحرارة، فإن كمية الحرارة التي يمتصها الغاز تساوي تمامًا مقدار الشغل الذي بذله (<span dir="ltr">628.22 J</span>)، وهي أقل من الحرارة الممتصة في التمدد العكسي لأن الشغل المبذول كان أقل.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1(b) dU -->
+        <div class="demand-item" id="d-t5-q1-bdU">
+          <div class="demand-top">
+            <div class="demand-text"><span class="demand-code">(b) · ΔU</span> التغير في الطاقة الداخلية (ΔU)</div>
+            <button type="button" class="btn btn-reveal" onclick="toggleDemand('t5-q1-bdU')">إظهار ناتج وشرح ΔU (غير عكسي)</button>
+          </div>
+          <div class="solution-box" id="sol-t5-q1-bdU">
+            <div class="result-highlight">ΔU = 0 J</div>
+            <div class="steps-text">
+              <div class="why-explanation-card">
+                <div class="why-title">ليه الناتج طلع 0 J؟ (الشرح والقانون)</div>
+                لأن <span dir="ltr">U</span> دالة حالة لغاز مثالي وتعتمد على درجة الحرارة فقط، وبما أن العملية أيزوثرمية (<span dir="ltr">ΔT = 0</span>) فـ <span dir="ltr">ΔU = 0 J</span> حتى لو كانت العملية غير عكسية.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1(b) dS -->
+        <div class="demand-item" id="d-t5-q1-bdS">
+          <div class="demand-top">
+            <div class="demand-text"><span class="demand-code">(b) · ΔS</span> التغير في إنتروبي النظام (ΔS_system)</div>
+            <button type="button" class="btn btn-reveal" onclick="toggleDemand('t5-q1-bdS')">إظهار ناتج وشرح ΔS (غير عكسي)</button>
+          </div>
+          <div class="solution-box" id="sol-t5-q1-bdS">
+            <div class="result-highlight">ΔS = +5.29 J/K  (+5.294 J/K)</div>
+            <div class="steps-text">
+              <span class="formula-ltr">ΔS = nR · ln(V₂ / V₁) = (0.35)(8.314) · ln(7.4 / 1.2) = +5.294 J/K</span>
+              <div class="why-explanation-card">
+                <div class="why-title">ليه الناتج طلع +5.29 J/K (نفس الفرع a)؟ (الشرح والقانون)</div>
+                الإنتروبي <strong>دالة حالة</strong>؛ أي أن تغيرها بين حالتين ابتدائية ونهائية ثابت ولا يتغير بتغير المسار (عكسي أو غير عكسي). لكن ننتبه أن <span dir="ltr">ΔS_system = q_rev / T</span> وليس <span dir="ltr">q_irrev / T</span>، لذلك نحسبها من <span dir="ltr">nR ln(V₂/V₁)</span> فتبقى <span dir="ltr">+5.294 J/K</span>.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1(b) dG -->
+        <div class="demand-item" id="d-t5-q1-bdG">
+          <div class="demand-top">
+            <div class="demand-text"><span class="demand-code">(b) · ΔG</span> التغير في طاقة جبس الحرة (ΔG)</div>
+            <button type="button" class="btn btn-reveal" onclick="toggleDemand('t5-q1-bdG')">إظهار ناتج وشرح ΔG (غير عكسي)</button>
+          </div>
+          <div class="solution-box" id="sol-t5-q1-bdG">
+            <div class="result-highlight">ΔG(ΔH - TΔS) = -1528.52 J  |  ΔG(ΔU + P_extΔV - TΔS) = -900.30 J</div>
+            <div class="steps-text">
+              <span class="formula-ltr">• بالاعتماد على أن G دالة حالة لغاز مثالي عند T ثابتة (ΔH = 0):  ΔG = ΔH - TΔS = -1528.52 J</span>
+              <span class="formula-ltr">• وفق العلاقة التفاضلية عند ضغط خارجي ثابت:  ΔG = ΔU + P_ext·ΔV - TΔS = 0 + 628.22 - 1528.52 = -900.30 J</span>
+              <div class="why-explanation-card">
+                <div class="why-title">ليه في قيمتين مذكورتين هنا؟ (الشرح والقانون)</div>
+                في الكيمياء الحرارية نعتبر <span dir="ltr">G = H - TS</span> دالة حالة، فبين نفس الحالتين الابتدائية والنهائية لغاز مثالي عند <span dir="ltr">T</span> ثابتة يكون <span dir="ltr">ΔG = ΔH - TΔS = -1528.52 J</span>. أما إذا طُبقت الصيغة العامة غير العكسية <span dir="ltr">dG = dU + P_ext dV - T dS_sys</span> فتظهر قيمة <span dir="ltr">-900.30 J</span>. عرضنا الطريقتين عشان تبقى مطمئن لأي أسلوب يعتمد عليه دكتور المادة.
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- T5 Q2 -->
+      <article class="question-card" id="t5-q2">
+        <div class="q-header">
+          <div class="q-title-wrap">
+            <span class="q-number">السؤال 2</span>
+            <span class="q-type-tag">سؤال مقالي — Standard Gibbs Energy of Reaction</span>
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="toggleCardSolutions('t5-q2')">إظهار/إخفاء كل مطالب السؤال</button>
+        </div>
+
+        <div class="q-prompt-en">2. Certain bacteria in the soil obtain the necessary energy for growth by oxidizing nitrite (NO₂⁻) to nitrate (NO₃⁻).
+Given that the standard Gibbs energies of formation of NO₂⁻ and NO₃⁻ are -34.6 kJ/mol and -110.5 kJ/mol, respectively. Calculate the amount of Gibbs energy released when 1 mole of NO₂⁻ is oxidized to 1 mole of NO₃⁻.
+Reaction:  NO₂⁻ + (1/2)O₂ → NO₃⁻</div>
+
+        <div class="q-prompt-ar">
+          <strong>المعطيات:</strong> <span dir="ltr">Δ_fG°(NO₂⁻) = -34.6 kJ/mol</span>، و <span dir="ltr">Δ_fG°(NO₃⁻) = -110.5 kJ/mol</span>، و <span dir="ltr">Δ_fG°(O₂) = 0 kJ/mol</span>.
+        </div>
+
+        <div class="demands-label">المطلوب:</div>
+
+        <div class="demand-item" id="d-t5-q2-a">
+          <div class="demand-top">
+            <div class="demand-text"><span class="demand-code">Δ_rG°</span> مقدار طاقة جبس الحرة المنطلقة عند أكسدة 1 مول من NO₂⁻ إلى NO₃⁻</div>
+            <button type="button" class="btn btn-reveal" onclick="toggleDemand('t5-q2-a')">إظهار ناتج وشرح طاقة جبس</button>
+          </div>
+          <div class="solution-box" id="sol-t5-q2-a">
+            <div class="result-highlight">Δ_rG° = -75.9 kJ/mol  (Gibbs energy released = 75.9 kJ per mole)</div>
+            <div class="steps-text">
+              <span class="formula-ltr">Δ_rG° = Δ_fG°(NO₃⁻) - [Δ_fG°(NO₂⁻) + (1/2)·Δ_fG°(O₂)]</span>
+              <span class="formula-ltr">Δ_rG° = -110.5 - [-34.6 + 0] = -110.5 + 34.6 = -75.9 kJ/mol</span>
+              <div class="why-explanation-card">
+                <div class="why-title">ليه الناتج طلع -75.9 kJ/mol والطاقة المنطلقة 75.9 kJ؟ (الشرح والقانون)</div>
+                بطرح طاقة تكوين المتفاعلات من النواتج (<span dir="ltr">Δ_fG°(O₂) = 0</span> لأنه عنصر في حالته القياسية)، نحصل على <span dir="ltr">Δ_rG° = -75.9 kJ/mol</span>. الإشارة السالبة تعني أن التفاعل تلقائي وأن النظام يطلق طاقة حرة مقدارها <strong>75.9 kJ لكل مول</strong> تستفيد منها البكتيريا في النمو.
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- T5 Q3 -->
+      <article class="question-card" id="t5-q3">
+        <div class="q-header">
+          <div class="q-title-wrap">
+            <span class="q-number">السؤال 3</span>
+            <span class="q-type-tag">سؤال مقالي — Clausius–Clapeyron Equation</span>
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="toggleCardSolutions('t5-q3')">إظهار/إخفاء كل مطالب السؤال</button>
+        </div>
+
+        <div class="q-prompt-en">3. The normal boiling point of benzene is 80°C and its molar heat of vaporization is 30.8 kJ/mol.
+Calculate the vapor pressure of benzene at 25°C.</div>
+
+        <div class="q-prompt-ar">
+          <strong>المعطيات:</strong> درجة الغليان الطبيعية للبنزين <span dir="ltr">T₁ = 80°C = 353.15 K</span> يكون عندها الضغط البخاري <span dir="ltr">P₁ = 1 atm = 101.325 kPa = 760 mmHg</span>، وحرارة التبخر المولارية <span dir="ltr">ΔH_vap = 30.8 kJ/mol = 30,800 J/mol</span>، المطلوب عند <span dir="ltr">T₂ = 25°C = 298.15 K</span>.
+        </div>
+
+        <div class="demands-label">المطلوب:</div>
+
+        <div class="demand-item" id="d-t5-q3-a">
+          <div class="demand-top">
+            <div class="demand-text"><span class="demand-code">P₂</span> حساب ضغط بخار البنزين عند 25°C (Vapor pressure at 25°C)</div>
+            <button type="button" class="btn btn-reveal" onclick="toggleDemand('t5-q3-a')">إظهار ناتج وشرح ضغط البخار (P₂)</button>
+          </div>
+          <div class="solution-box" id="sol-t5-q3-a">
+            <div class="result-highlight">P₂ ≈ 0.144 atm  (14.63 kPa  |  109.75 mmHg  |  14,632 Pa)</div>
+            <div class="steps-text">
+              <span class="formula-ltr">ln(P₂ / P₁) = -(ΔH_vap / R) · (1/T₂ - 1/T₁)</span>
+              <span class="formula-ltr">ln(P₂ / 1 atm) = -(30,800 / 8.314) · (1/298.15 - 1/353.15) = -1.9351</span>
+              <span class="formula-ltr">P₂ / 1 atm = e^(-1.9351) = 0.1444  ⇒  P₂ = 0.1444 atm (14.63 kPa أو 109.75 mmHg)</span>
+              <div class="why-explanation-card">
+                <div class="why-title">ليه الناتج طلع ≈ 0.144 atm (أصغر من 1 atm)؟ (الشرح والقانون)</div>
+                بمعادلة كلوزيوس–كلابيرون (Clausius–Clapeyron)، عند درجة الغليان الطبيعية <span dir="ltr">80°C (353.15 K)</span> يكون ضغط البخار مساويًا للضغط الجوي الطبيعي <span dir="ltr">1 atm</span>. وعند خفض الحرارة إلى <span dir="ltr">25°C (298.15 K)</span> يقل تبخر البنزين بشدة فيقل ضغط بخاره إلى حوالي <span dir="ltr">0.144 atm</span>. نحول <span dir="ltr">ΔH_vap</span> إلى جول (<span dir="ltr">30,800 J/mol</span>) لأن <span dir="ltr">R = 8.314 J/(mol·K)</span>.
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- T5 Q4 -->
+      <article class="question-card" id="t5-q4">
+        <div class="q-header">
+          <div class="q-title-wrap">
+            <span class="q-number">السؤال 4</span>
+            <span class="q-type-tag">سؤال مقالي — Enthalpy & Entropy of Evaporation</span>
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="toggleCardSolutions('t5-q4')">إظهار/إخفاء كل مطالب السؤال</button>
+        </div>
+
+        <div class="q-prompt-en">4. The normal boiling point of liquid benzene is 80°C and the vapor pressure of benzene is 1.181 × 10⁴ Pa at 20°C. Calculate enthalpy and entropy of evaporation.</div>
+
+        <div class="q-prompt-ar">
+          <strong>المعطيات:</strong> عند <span dir="ltr">T₁ = 20°C = 293.15 K</span> يكون <span dir="ltr">P₁ = 1.181 × 10⁴ Pa</span>، وعند نقطة الغليان الطبيعية <span dir="ltr">T₂ = 80°C = 353.15 K</span> يكون <span dir="ltr">P₂ = 1 atm = 101,325 Pa</span>.
+        </div>
+
+        <div class="demands-label">المطالب المطلوبة:</div>
+
+        <!-- 4a -->
+        <div class="demand-item" id="d-t5-q4-a">
+          <div class="demand-top">
+            <div class="demand-text"><span class="demand-code">(a)</span> إنثالبي التبخر المولارية (Enthalpy of evaporation, ΔH_vap)</div>
+            <button type="button" class="btn btn-reveal" onclick="toggleDemand('t5-q4-a')">إظهار ناتج وشرح ΔH_vap</button>
+          </div>
+          <div class="solution-box" id="sol-t5-q4-a">
+            <div class="result-highlight">ΔH_vap ≈ +30.83 kJ/mol  (+30,833 J/mol)</div>
+            <div class="steps-text">
+              <span class="formula-ltr">ln(P₂ / P₁) = -(ΔH_vap / R) · (1/T₂ - 1/T₁)</span>
+              <span class="formula-ltr">ln(101,325 / 11,810) = -(ΔH_vap / 8.314) · (1/353.15 - 1/293.15)</span>
+              <span class="formula-ltr">2.1494 = (ΔH_vap / 8.314) · (5.796 × 10⁻⁴)  ⇒  ΔH_vap = +30,833 J/mol (+30.83 kJ/mol)</span>
+              <div class="why-explanation-card">
+                <div class="why-title">ليه الناتج طلع ≈ +30.83 kJ/mol؟ (الشرح والقانون)</div>
+                بمعلومية نقطتين لضغط البخار ودرجة الحرارة (عند <span dir="ltr">20°C</span> وعند الغليان <span dir="ltr">80°C</span> حيث <span dir="ltr">P = 101,325 Pa</span>)، نعوّض في معادلة كلوزيوس–كلابيرون لحساب <span dir="ltr">ΔH_vap</span> مباشرة. الإشارة الموجبة تعني أن التبخر عملية ماصة للحرارة تحتاج طاقة لفصل جزيئات السائل إلى الحالة الغازية.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4b -->
+        <div class="demand-item" id="d-t5-q4-b">
+          <div class="demand-top">
+            <div class="demand-text"><span class="demand-code">(b)</span> إنتروبي التبخر عند نقطة الغليان الطبيعية 80°C (Entropy of evaporation, ΔS_vap)</div>
+            <button type="button" class="btn btn-reveal" onclick="toggleDemand('t5-q4-b')">إظهار ناتج وشرح ΔS_vap</button>
+          </div>
+          <div class="solution-box" id="sol-t5-q4-b">
+            <div class="result-highlight">ΔS_vap(at 80°C / 353.15 K) ≈ +87.31 J/(mol·K)</div>
+            <div class="steps-text">
+              <span class="formula-ltr">ΔS_vap = ΔH_vap / T_b = 30,833.5 J/mol / 353.15 K = +87.31 J/(mol·K)</span>
+              <div class="why-explanation-card">
+                <div class="why-title">ليه الناتج طلع ≈ +87.31 J/(mol·K)؟ (الشرح والقانون)</div>
+                عند درجة الغليان الطبيعية (<span dir="ltr">80°C = 353.15 K</span>) يكون السائل وبخاره في حالة <strong>اتزان حراري عكسي</strong> (<span dir="ltr">ΔG_vap = 0</span>)، ومن <span dir="ltr">ΔG = ΔH - TΔS = 0</span> ينتج أن <span dir="ltr">ΔS_vap = ΔH_vap / T_b</span>. القيمة موجبة وكبيرة نسبيًا لأن تحول السائل إلى غاز يزيد العشوائية بشكل واضح.
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <div class="page-footer-nav">
+        <button type="button" class="btn btn-secondary" onclick="switchPage('page1')">→ العودة للصفحة الأولى: القانون الثاني للثيرموديناميك</button>
+        <span class="badge secondary">نهاية الصفحة الثانية — شابتر 2 مكتمل</span>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function switchPage(pageId) {
+      document.querySelectorAll('.page-view').forEach(sec => sec.classList.remove('active'));
+      document.querySelectorAll('.page-tab').forEach(tab => tab.classList.remove('active'));
+
+      const targetSec = document.getElementById(pageId);
+      if (targetSec) targetSec.classList.add('active');
+
+      if (pageId === 'page1') {
+        document.getElementById('tab-page1').classList.add('active');
+      } else if (pageId === 'page2') {
+        document.getElementById('tab-page2').classList.add('active');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleDemand(demandKey) {
+      const itemEl = document.getElementById('d-' + demandKey);
+      const solEl = document.getElementById('sol-' + demandKey);
+      const btnEl = itemEl ? itemEl.querySelector('.btn-reveal') : null;
+
+      if (!solEl || !itemEl) return;
+
+      const isOpen = solEl.classList.contains('open');
+      if (isOpen) {
+        solEl.classList.remove('open');
+        itemEl.classList.remove('revealed');
+        if (btnEl) {
+          btnEl.classList.remove('is-open');
+          btnEl.textContent = btnEl.textContent.replace('إخفاء', 'إظهار');
+        }
+      } else {
+        solEl.classList.add('open');
+        itemEl.classList.add('revealed');
+        if (btnEl) {
+          btnEl.classList.add('is-open');
+          btnEl.textContent = btnEl.textContent.replace('إظهار', 'إخفاء');
+        }
+      }
+    }
+
+    function toggleCardSolutions(cardId) {
+      const card = document.getElementById(cardId);
+      if (!card) return;
+      const boxes = card.querySelectorAll('.solution-box');
+      const anyClosed = Array.from(boxes).some(b => !b.classList.contains('open'));
+
+      card.querySelectorAll('.demand-item').forEach(item => {
+        const sol = item.querySelector('.solution-box');
+        const btn = item.querySelector('.btn-reveal');
+        if (!sol) return;
+        if (anyClosed) {
+          sol.classList.add('open');
+          item.classList.add('revealed');
+          if (btn) {
+            btn.classList.add('is-open');
+            btn.textContent = btn.textContent.replace('إظهار', 'إخفاء');
+          }
+        } else {
+          sol.classList.remove('open');
+          item.classList.remove('revealed');
+          if (btn) {
+            btn.classList.remove('is-open');
+            btn.textContent = btn.textContent.replace('إخفاء', 'إظهار');
+          }
+        }
+      });
+    }
+
+    function togglePageSolutions(pageId, show) {
+      const page = document.getElementById(pageId);
+      if (!page) return;
+      page.querySelectorAll('.demand-item').forEach(item => {
+        const sol = item.querySelector('.solution-box');
+        const btn = item.querySelector('.btn-reveal');
+        if (!sol) return;
+        if (show) {
+          sol.classList.add('open');
+          item.classList.add('revealed');
+          if (btn) {
+            btn.classList.add('is-open');
+            btn.textContent = btn.textContent.replace('إظهار', 'إخفاء');
+          }
+        } else {
+          sol.classList.remove('open');
+          item.classList.remove('revealed');
+          if (btn) {
+            btn.classList.remove('is-open');
+            btn.textContent = btn.textContent.replace('إخفاء', 'إظهار');
+          }
+        }
+      });
+    }
+  </script>
+</body>
+</html>
